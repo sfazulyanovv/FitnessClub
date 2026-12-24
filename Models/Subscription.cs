@@ -21,6 +21,15 @@ public sealed class Subscription
         _ => "Неизвестный план"
     };
     public decimal Price { get; }
+
+    public int DurationMonths => Plan switch
+    {
+        SubscriptionPlan.Monthly => 1,
+        SubscriptionPlan.Quarterly => 3,
+        SubscriptionPlan.Annual => 12,
+        _ => 0
+    };
+
     public DateOnly StartDate { get; }
     public DateOnly EndDate { get; }
 

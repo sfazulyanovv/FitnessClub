@@ -56,4 +56,13 @@ public sealed class Subscription
     }
 
     public bool IsActive(DateOnly date) => date >= StartDate && date <= EndDate;
+    public int GetRemainingDays(DateOnly date)
+    {
+        if (date > EndDate)
+            return 0;
+
+        return date.DayNumber > EndDate.DayNumber
+            ? 0
+            : EndDate.DayNumber - date.DayNumber;
+    }
 }

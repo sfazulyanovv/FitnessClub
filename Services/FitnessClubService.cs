@@ -18,6 +18,11 @@ public sealed class FitnessClubService
 
     public IReadOnlyList<Client> GetClients() => _clients.AsReadOnly();
 
+    public Client? FindClient(int id)
+    {
+        return _clients.FirstOrDefault(c => c.Id == id);
+    }
+
     public Subscription CreateSubscription(int clientId, SubscriptionPlan plan)
     {
         Client? client = _clients.FirstOrDefault(c => c.Id == clientId);

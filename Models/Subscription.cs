@@ -65,4 +65,10 @@ public sealed class Subscription
             ? 0
             : EndDate.DayNumber - date.DayNumber;
     }
+    public bool IsExpiringSoon(DateOnly date)
+    {
+        int remainingDays = GetRemainingDays(date);
+
+        return remainingDays > 0 && remainingDays <= 7;
+    }
 }

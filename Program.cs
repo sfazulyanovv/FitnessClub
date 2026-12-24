@@ -16,6 +16,7 @@ while (isRunning)
     Console.WriteLine("4. Показать абонементы");
     Console.WriteLine("5. Рассчитать стоимость абонемента");
     Console.WriteLine("6. Проверить срок действия абонемента");
+    Console.WriteLine("7. Найти клиента по ID");
     Console.WriteLine("0. Выход");
     Console.Write("\nВыберите действие: ");
 
@@ -38,6 +39,9 @@ while (isRunning)
             break;
         case "6":
             CheckSubscription(club);
+            break;
+        case "7":
+            FindClient(club);
             break;
         case "0":
             isRunning = false;
@@ -211,4 +215,25 @@ static void Pause()
 {
     Console.WriteLine("\nНажмите Enter, чтобы продолжить...");
     Console.ReadLine();
+}
+
+static void FindClient(FitnessClubService club)
+{
+    Console.Write("Введите ID клиента: ");
+
+    if (!int.TryParse(Console.ReadLine(), out int id))
+    {
+        Message("Некорректный ID.");
+        return;
+    }
+
+    Client? client = club.FindClient(id);
+
+    if (client == null)
+    {
+        Message("Клиент не найден.");
+        return;
+    }
+
+    Message($"ID: {client.Id}, Имя: {client.Name}, Возраст: {client.Age}");
 }

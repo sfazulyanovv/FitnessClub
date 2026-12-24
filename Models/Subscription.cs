@@ -48,6 +48,11 @@ public sealed class Subscription
             SubscriptionPlan.Annual => startDate.AddMonths(12),
             _ => throw new ArgumentException("Неизвестный тип абонемента.", nameof(plan))
         };
+
+        public bool IsAnnual()
+    {
+        return Plan == SubscriptionPlan.Annual;
+    }
     }
 
     public bool IsActive(DateOnly date) => date >= StartDate && date <= EndDate;

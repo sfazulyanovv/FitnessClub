@@ -9,9 +9,10 @@ public sealed class Client
     public Client(int id, string name, int age)
     {
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Имя клиента не может быть пустым.", nameof(name));
+            throw new ArgumentException("Имя клиента не может быть пустым.");
+
         if (age < 14 || age > 100)
-            throw new ArgumentException("Возраст клиента должен быть от 14 до 100 лет.", nameof(age));
+            throw new ArgumentException("Возраст должен быть от 14 до 100 лет.");
 
         Id = id;
         Name = name.Trim();

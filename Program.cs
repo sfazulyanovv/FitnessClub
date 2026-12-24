@@ -93,7 +93,7 @@ static void ShowClients(FitnessClubService club)
     }
 
     foreach (Client client in clients)
-        Console.WriteLine($"ID: {client.Id} | Имя: {client.Name} | Возраст: {client.Age}");
+        Console.WriteLine($"ID: {client.Id} | Имя: {client.Name} | Возраст: {client.Age} | Дата регистрации: {client.RegistrationDate}");
     Pause();
 }
 

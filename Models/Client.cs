@@ -5,6 +5,7 @@ public sealed class Client
     public int Id { get; }
     public string Name { get; }
     public int Age { get; }
+    public DateOnly RegistrationDate { get; }
 
     public Client(int id, string name, int age)
     {
@@ -17,5 +18,7 @@ public sealed class Client
         Id = id;
         Name = name.Trim();
         Age = age;
+
+        RegistrationDate = DateOnly.FromDateTime(DateTime.Today);
     }
 }

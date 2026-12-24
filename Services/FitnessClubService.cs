@@ -53,4 +53,15 @@ public sealed class FitnessClubService
         SubscriptionPlan.Annual => 18000m,
         _ => throw new ArgumentException("Неизвестный тип абонемента.", nameof(plan))
     };
+
+    public decimal CalculateDiscount(SubscriptionPlan plan)
+    {
+        return plan switch
+        {
+            SubscriptionPlan.Monthly => 0m,
+            SubscriptionPlan.Quarterly => 600m,
+            SubscriptionPlan.Annual => 6000m,
+            _ => 0m
+        };
+    }
 }

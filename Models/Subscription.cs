@@ -21,6 +21,15 @@ public sealed class Subscription
         _ => "Неизвестный план"
     };
     public decimal Price { get; }
+
+    public int DurationMonths => Plan switch
+    {
+        SubscriptionPlan.Monthly => 1,
+        SubscriptionPlan.Quarterly => 3,
+        SubscriptionPlan.Annual => 12,
+        _ => 0
+    };
+
     public DateOnly StartDate { get; }
     public DateOnly EndDate { get; }
 
@@ -39,7 +48,27 @@ public sealed class Subscription
             SubscriptionPlan.Annual => startDate.AddMonths(12),
             _ => throw new ArgumentException("Неизвестный тип абонемента.", nameof(plan))
         };
+
+        public bool IsAnnual()
+    {
+        return Plan == SubscriptionPlan.Annual;
+    }
     }
 
     public bool IsActive(DateOnly date) => date >= StartDate && date <= EndDate;
+    public int GetRemainingDays(DateOnly date)
+    {
+        if (date > EndDate)
+            return 0;
+
+        return date.DayNumber > EndDate.DayNumber
+            ? 0
+            : EndDate.DayNumber - date.DayNumber;
+    }
+    public bool IsExpiringSoon(DateOnly date)
+    {
+        int remainingDays = GetRemainingDays(date);
+
+        return remainingDays > 0 && remainingDays <= 7;
+    }
 }
